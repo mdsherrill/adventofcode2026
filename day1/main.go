@@ -8,11 +8,6 @@ import (
 	"strings"
 )
 
-type kv struct {
-	Key   string
-	Value int
-}
-
 func main() {
 	resp, err := os.ReadFile("input.txt")
 	if err != nil {
