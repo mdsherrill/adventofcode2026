@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"sort"
@@ -9,6 +10,9 @@ import (
 )
 
 func main() {
+	reverse := flag.Bool("reverse", false, "toggle reverse order")
+	flag.Parse()
+
 	resp, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
@@ -28,9 +32,17 @@ func main() {
 		}
 	}
 
-	sort.SliceStable(keys, func(i, j int) bool {
-		return IDMap[keys[i]] > IDMap[keys[j]]
-	})
+	printOrder := "TOP"
+	if *reverse {
+		printOrder = "BOTTOM"
+		sort.SliceStable(keys, func(i, j int) bool {
+			return IDMap[keys[i]] < IDMap[keys[j]]
+		})
+	} else {
+		sort.SliceStable(keys, func(i, j int) bool {
+			return IDMap[keys[i]] > IDMap[keys[j]]
+		})
+	}
 
 	result := 1
 	for _, v := range keys[:3] {
@@ -40,5 +52,5 @@ func main() {
 		}
 	}
 
-	fmt.Printf("the top 3 IDs are: %v, the final values multiplied is %v", keys[:3], result)
+	fmt.Printf("The %v 3 IDs are: %v. The product of the three is %v.", printOrder, keys[:3], result)
 }
