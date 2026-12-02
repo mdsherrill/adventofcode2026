@@ -18,11 +18,13 @@ func main() {
 	var keys []string
 
 	for _, id := range id {
+		if id != "" {
 		if _, ok := IDMap[id]; ok {
 			IDMap[id]++
 		} else {
 			IDMap[id] = 1
 			keys = append(keys, id)
+			}
 		}
 	}
 
